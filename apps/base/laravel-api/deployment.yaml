@@ -46,6 +46,8 @@ spec:
               value: "redis"
             - name: SESSION_DRIVER
               value: "array"
+            - name: NEW_RELIC_APP_NAME
+              value: "azurlanebob-laravel-api"
           envFrom:
             - secretRef:
                 name: azurlane-app-env

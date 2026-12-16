@@ -38,6 +38,8 @@ spec:
               value: "mymaster"
             - name: MAX_TURNS_PER_ROUND
               value: "3"
+            - name: NEW_RELIC_APP_NAME
+              value: "azurlanebob-go-chat"
           envFrom:
             - secretRef:
                 name: azurlane-app-env

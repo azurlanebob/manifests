@@ -6,6 +6,6 @@ resources:
 # GitHub Actions CI automatically updates image tags here upon merging to main.
 images:
   - name: ghcr.io/azurlanebob/laravel-api
-    newTag: 7b0e34f24ebf81a3c5de2cd685e7b3165789271d
+    newTag: 82705c1dc1da2c3255775ede5109969ba502ce97
   - name: ghcr.io/azurlanebob/go-chat
-    newTag: 462217c11b52d8a35f9f3470a9cb4a68f4843d9e
+    newTag: 79633e064c839a957750a8a8e40d2cba5a3cdee7
