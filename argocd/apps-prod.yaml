@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: azurlanebob-apps-prod
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: azurlanebob
+  source:
+    repoURL: https://github.com/azurlanebob/manifests.git
+    targetRevision: main
+    path: apps/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: azurlane-prod
+  syncPolicy:
+    # Production is promoted only via reviewed PRs updating apps/overlays/prod.
+    # Sync remains manual by default until automated promotion is explicitly desired.
+    syncOptions:
+      - CreateNamespace=true

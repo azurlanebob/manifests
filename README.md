@@ -43,5 +43,7 @@
    kubectl apply -f argocd/project.yaml
    kubectl apply -f argocd/infra-app.yaml
    kubectl apply -f argocd/apps-uat.yaml
+   # Ready when promoting verified UAT tags to Production:
+   kubectl apply -f argocd/apps-prod.yaml
    ```
 4. 安裝 Infisical Kubernetes Operator（將 Infisical Cloud 機密同步至 K8s `Secret`），再啟用 `infrastructure/cloudflared`。
