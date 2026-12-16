@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: go-chat
+  labels:
+    app: go-chat
+spec:
+  selector:
+    app: go-chat
+  ports:
+    - name: http
+      port: 8083
+      targetPort: 8083

@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-chat
+  labels:
+    app: go-chat
+    engine: go
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: go-chat
+  template:
+    metadata:
+      labels:
+        app: go-chat
+        engine: go
+    spec:
+      containers:
+        - name: go-chat
+          image: ghcr.io/azurlanebob/go-chat:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8083
+          env:
+            - name: PORT
+              value: "8083"
+            - name: APP_ENV
+              value: "production"
+            - name: LOG_LEVEL
+              value: "info"
+            - name: REDIS_SENTINEL_HOSTS
+              value: "redis-sentinel.infra.svc.cluster.local:26379"
+            - name: REDIS_MASTER_NAME
+              value: "mymaster"
+            - name: MAX_TURNS_PER_ROUND
+              value: "3"
+          envFrom:
+            - secretRef:
+                name: azurlane-app-env
+                optional: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8083
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8083
+            initialDelaySeconds: 10
+            periodSeconds: 20
