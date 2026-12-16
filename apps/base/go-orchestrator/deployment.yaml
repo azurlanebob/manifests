@@ -42,6 +42,8 @@ spec:
               value: "mymaster"
             - name: DEV_QUEUE_KEY
               value: "azurlane:dev:queue"
+            - name: PM_REVIEW_MODE
+              value: "queue"
           envFrom:
             - secretRef:
                 name: azurlane-app-env
