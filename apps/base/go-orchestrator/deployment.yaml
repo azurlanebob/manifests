@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-orchestrator
+  annotations:
+    secrets.infisical.com/auto-reload: "true"
+  labels:
+    app: go-orchestrator
+    engine: go
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: go-orchestrator
+  template:
+    metadata:
+      labels:
+        app: go-orchestrator
+        engine: go
+    spec:
+      containers:
+        - name: go-orchestrator
+          image: ghcr.io/azurlanebob/go-orchestrator:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8081
+          env:
+            - name: PORT
+              value: "8081"
+            - name: APP_ENV
+              value: "production"
+            - name: NEW_RELIC_APP_NAME
+              value: "azurlanebob-go-orchestrator"
+            - name: LINEAR_READY_STATE
+              value: "Ready for Dev"
+            - name: LINEAR_FALLBACK_READY_STATE
+              value: "Todo"
+          envFrom:
+            - secretRef:
+                name: azurlane-app-env
+                optional: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 10
+            periodSeconds: 20

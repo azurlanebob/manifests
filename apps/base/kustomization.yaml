@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - laravel-api
   - go-chat
+  - go-orchestrator

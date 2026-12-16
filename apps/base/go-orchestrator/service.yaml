@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: go-orchestrator
+  labels:
+    app: go-orchestrator
+spec:
+  selector:
+    app: go-orchestrator
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081
