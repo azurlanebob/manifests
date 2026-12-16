@@ -36,6 +36,12 @@ spec:
               value: "Ready for Dev"
             - name: LINEAR_FALLBACK_READY_STATE
               value: "Todo"
+            - name: REDIS_SENTINEL_HOSTS
+              value: "redis-sentinel.infra.svc.cluster.local:26379"
+            - name: REDIS_MASTER_NAME
+              value: "mymaster"
+            - name: DEV_QUEUE_KEY
+              value: "azurlane:dev:queue"
           envFrom:
             - secretRef:
                 name: azurlane-app-env
