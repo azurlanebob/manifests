@@ -3,5 +3,7 @@ kind: Kustomization
 namespace: azurlane-uat
 resources:
   - ../../base
-# GitHub Actions CI will automatically update image tags here upon merging to main.
-images: []
+# GitHub Actions CI automatically updates image tags here upon merging to main.
+images:
+  - name: ghcr.io/azurlanebob/laravel-api
+    newTag: 0b02460b6ba8f20be8a93f97cc4b85aaaea80fc9

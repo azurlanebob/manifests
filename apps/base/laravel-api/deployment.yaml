@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: laravel-api
+  labels:
+    app: laravel-api
+    engine: laravel-swoole
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: laravel-api
+  template:
+    metadata:
+      labels:
+        app: laravel-api
+        engine: laravel-swoole
+    spec:
+      containers:
+        - name: laravel-api
+          image: ghcr.io/azurlanebob/laravel-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: APP_NAME
+              value: "azurlanebob-laravel-api"
+            - name: APP_ENV
+              value: "production"
+            - name: APP_DEBUG
+              value: "false"
+            - name: LOG_CHANNEL
+              value: "stderr_json"
+            - name: OCTANE_SERVER
+              value: "swoole"
+            - name: REDIS_CLIENT
+              value: "predis"
+            - name: REDIS_SENTINEL_HOSTS
+              value: "redis-sentinel.infra.svc.cluster.local:26379"
+            - name: REDIS_MASTER_NAME
+              value: "mymaster"
+            - name: CACHE_STORE
+              value: "redis"
+            - name: SESSION_DRIVER
+              value: "array"
+          envFrom:
+            - secretRef:
+                name: azurlane-app-env
+                optional: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
