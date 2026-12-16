@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: laravel-api
+  annotations:
+    secrets.infisical.com/auto-reload: "true"
   labels:
     app: laravel-api
     engine: laravel-swoole
