@@ -10,4 +10,4 @@ images:
   - name: ghcr.io/azurlanebob/go-chat
     newTag: e6f7de2184da3d57af4fb86f69884e3ff8e3fb4c
   - name: ghcr.io/azurlanebob/go-orchestrator
-    newTag: 4a34af7d3b56c3541e7c390520f2bf251d9bc291
+    newTag: 1bbe86222ec36da32d3d0f29c98417300587cd13
