@@ -8,6 +8,6 @@ images:
   - name: ghcr.io/azurlanebob/laravel-api
     newTag: 402b40a40a527fe56cccf21b3f559fbb8c063d15
   - name: ghcr.io/azurlanebob/go-chat
-    newTag: 79633e064c839a957750a8a8e40d2cba5a3cdee7
+    newTag: 128ff5507b9d2f07b363cc161ad7677c38e3c2d3
   - name: ghcr.io/azurlanebob/go-orchestrator
-    newTag: 6e8dbb1a431f4f5788c8ad05c963640c299f0e3e
+    newTag: 59bf8d8cd43a726a31a53cbec9251d5c2eec212b
