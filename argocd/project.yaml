@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: azurlanebob
+  namespace: argocd
+spec:
+  description: AI-Native GitOps and Dual-Engine Microservices Platform
+  sourceRepos:
+    - https://github.com/azurlanebob/manifests.git
+  destinations:
+    - namespace: infra
+      server: https://kubernetes.default.svc
+    - namespace: azurlane-uat
+      server: https://kubernetes.default.svc
+    - namespace: azurlane-prod
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

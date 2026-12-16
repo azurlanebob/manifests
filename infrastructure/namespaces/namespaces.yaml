@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: infra
+  labels:
+    app.kubernetes.io/part-of: azurlanebob
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: azurlane-uat
+  labels:
+    app.kubernetes.io/part-of: azurlanebob
+    env: uat
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: azurlane-prod
+  labels:
+    app.kubernetes.io/part-of: azurlanebob
+    env: prod

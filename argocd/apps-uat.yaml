@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: azurlanebob-apps-uat
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: azurlanebob
+  source:
+    repoURL: https://github.com/azurlanebob/manifests.git
+    targetRevision: main
+    path: apps/overlays/uat
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: azurlane-uat
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

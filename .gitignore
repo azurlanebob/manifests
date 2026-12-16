@@ -1,0 +1,10 @@
+# Secrets Guardrail (Public Repo)
+.env
+.env.*
+*.pem
+*.key
+*secret*.yaml
+!*example*.yaml
+!*template*.yaml
+
+.DS_Store
