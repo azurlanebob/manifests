@@ -3,11 +3,11 @@ kind: Kustomization
 namespace: azurlane-uat
 resources:
   - ../../base
-# GitHub Actions CI automatically updates image tags here upon merging to main.
+# GitHub Actions CI automatically updates SemVer image tags here upon merging to main.
 images:
   - name: ghcr.io/azurlanebob/laravel-api
-    newTag: 0f82abfc2740c3440f4dcff998a17d3f33167d06
+    newTag: v0.1.0
   - name: ghcr.io/azurlanebob/go-chat
-    newTag: 1c35849fcaa9025a7c62faa1a3227558cffe6353
+    newTag: v0.1.0
   - name: ghcr.io/azurlanebob/go-orchestrator
-    newTag: 29f9bd5a30873e3d024353ff3109a7759f7386ce
+    newTag: v0.1.0

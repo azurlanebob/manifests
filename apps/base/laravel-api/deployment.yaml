@@ -18,6 +18,24 @@ spec:
         app: laravel-api
         engine: laravel-swoole
     spec:
+      initContainers:
+        - name: db-migrate
+          image: ghcr.io/azurlanebob/laravel-api:latest
+          imagePullPolicy: IfNotPresent
+          command: ["php", "artisan", "migrate", "--force", "--no-interaction"]
+          env:
+            - name: APP_NAME
+              value: "azurlanebob-laravel-api"
+            - name: APP_ENV
+              value: "production"
+            - name: APP_DEBUG
+              value: "false"
+            - name: LOG_CHANNEL
+              value: "stderr_json"
+          envFrom:
+            - secretRef:
+                name: azurlane-app-env
+                optional: true
       containers:
         - name: laravel-api
           image: ghcr.io/azurlanebob/laravel-api:latest
