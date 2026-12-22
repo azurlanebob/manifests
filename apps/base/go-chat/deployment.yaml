@@ -41,6 +41,9 @@ spec:
             - name: NEW_RELIC_APP_NAME
               value: "azurlanebob-go-chat"
           envFrom:
+            - configMapRef:
+                name: go-chat-config
+                optional: true
             - secretRef:
                 name: azurlane-app-env
                 optional: true
