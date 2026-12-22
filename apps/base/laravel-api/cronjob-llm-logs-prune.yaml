@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: laravel-api-llm-logs-prune
+  labels:
+    app: laravel-api
+    component: llm-logs-prune
+spec:
+  schedule: "15 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app: laravel-api
+            component: llm-logs-prune
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: llm-logs-prune
+              image: ghcr.io/azurlanebob/laravel-api:latest
+              imagePullPolicy: IfNotPresent
+              command: ["php", "artisan", "llm-logs:prune", "--days=7", "--chunk=1000"]
+              env:
+                - name: APP_NAME
+                  value: "azurlanebob-laravel-api"
+                - name: APP_ENV
+                  value: "production"
+                - name: APP_DEBUG
+                  value: "false"
+                - name: LOG_CHANNEL
+                  value: "stderr_json"
+              envFrom:
+                - secretRef:
+                    name: azurlane-app-env
+                    optional: true
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 96Mi
+                limits:
+                  cpu: 250m
+                  memory: 256Mi
