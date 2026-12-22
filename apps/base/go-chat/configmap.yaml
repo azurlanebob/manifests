@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: go-chat-config
+data:
+  AVATAR_PROVIDER: "comfyui"
+  COMFYUI_CLIENT_ID: "storing-worker"
+  COMFYUI_TIMEOUT_SEC: "180"
