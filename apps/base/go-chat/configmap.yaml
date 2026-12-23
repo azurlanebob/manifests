@@ -6,7 +6,7 @@ data:
   AVATAR_PROVIDER: "comfyui"
   COMFYUI_CLIENT_ID: "storing-worker"
   COMFYUI_TIMEOUT_SEC: "180"
-  OLLAMA_MODEL: "qwen3:8b"
+  OLLAMA_MODEL: "huihui_ai/qwen3-abliterated:8b"
   OLLAMA_TIMEOUT_SEC: "150"
   VRAM_LOCK_KEY: "lock:gpu:win11"
   VRAM_LOCK_ACQUIRE_TIMEOUT_SEC: "180"
