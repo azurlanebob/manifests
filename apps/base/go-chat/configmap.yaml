@@ -4,7 +4,7 @@ metadata:
   name: go-chat-config
 data:
   AVATAR_PROVIDER: "comfyui"
-  COMFYUI_CLIENT_ID: "storing-worker"
+  COMFYUI_CLIENT_ID: "taleweaving-worker"
   COMFYUI_TIMEOUT_SEC: "180"
   OLLAMA_MODEL: "huihui_ai/qwen3-abliterated:8b"
   OLLAMA_TIMEOUT_SEC: "150"
