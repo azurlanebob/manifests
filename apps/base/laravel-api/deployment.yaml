@@ -66,6 +66,24 @@ spec:
               value: "array"
             - name: NEW_RELIC_APP_NAME
               value: "azurlanebob-laravel-api"
+            - name: GOOGLE_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: azurlane-app-env
+                  key: GOOGLE_CLIENT_ID
+                  optional: true
+            - name: ADMIN_ALLOWED_EMAILS
+              valueFrom:
+                secretKeyRef:
+                  name: azurlane-app-env
+                  key: ADMIN_ALLOWED_EMAILS
+                  optional: true
+            - name: ADMIN_DEBUG_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: azurlane-app-env
+                  key: ADMIN_DEBUG_API_KEY
+                  optional: true
           envFrom:
             - secretRef:
                 name: azurlane-app-env
